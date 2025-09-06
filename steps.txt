@@ -1,0 +1,10 @@
+npm init -y
+npm install @prisma/client
+npx prisma init --datasource-provider mysql
+//create the database url inside .env file
+npx prisma db pull
+//comment this line // output   = "../generated/prisma" in prisma/schema.prisma
+npx prisma generate
+
+//browse data
+npx prisma studio

@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Artists {
+  artist_id   Int     @id @default(autoincrement())
+  artist_name String  @db.VarChar(100)
+  Songs       Songs[]
+}
+
+model Genres {
+  genre_id   Int     @id @default(autoincrement())
+  genre_name String  @db.VarChar(100)
+  Songs      Songs[]
+}
+
+model Songs {
+  song_id      Int      @id @default(autoincrement())
+  song_name    String   @db.VarChar(100)
+  artist_id    Int?
+  genre_id     Int?
+  release_year Int?
+  Artists      Artists? @relation(fields: [artist_id], references: [artist_id], onDelete: NoAction, onUpdate: NoAction, map: "songs_ibfk_1")
+  Genres       Genres?  @relation(fields: [genre_id], references: [genre_id], onDelete: NoAction, onUpdate: NoAction, map: "songs_ibfk_2")
+
+  @@index([artist_id], map: "artist_id")
+  @@index([genre_id], map: "genre_id")
+}
