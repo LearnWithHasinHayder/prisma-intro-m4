@@ -94,10 +94,23 @@ async function main() {
     //     }
     // })
 
-    const artists = await prisma.artists.findMany();
-    console.log(artists);
-
     
+
+    // await prisma.$transaction([
+    //     prisma.genres.create({
+    //         data:{
+    //             genre_name:"X1"
+    //         }
+    //     }),
+    //     prisma.artists.create({
+    //         data:{
+    //             artist_name:"A1"
+    //         }
+    //     }),
+    // ])
+    
+    // const artists = await prisma.artists.findMany();
+    // console.log(artists);
 }
 
 async function addNewSong(name, artist, genre){
